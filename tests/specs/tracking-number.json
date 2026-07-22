@@ -3,17 +3,89 @@
     "name": "Tracking number message",
     "steps": [
       {
+        "send": { "callback": "track:menu" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "📦 Package tracking\n\nTap a button below to get started."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "callback": "track:new" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "Send the tracking number below.\n\nYou can include a courier prefix (e.g. UPS-, DHL-, USPS-), or just send the number and I'll try to detect the courier."
+            }
+          }
+        ]
+      },
+      {
+        "send": { "text": "1Z999AA10123456784" },
         "expect": [
           {
             "method": "sendMessage",
             "payload": {
-              "text": "User sends tracking number (optionally with courier prefix) in chat"
+              "text": "📦 1Z999AA10123456784 registered with UPS.\n\nCouldn't fetch the latest status right now. I'll notify you when it updates."
             }
           }
-        ],
-        "send": {
-          "text": "/tracking_number"
-        }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "My packages shows empty state",
+    "steps": [
+      {
+        "send": { "callback": "track:list" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "No packages tracked yet.\n\nTap Track new package to add one."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Check status shows empty state",
+    "steps": [
+      {
+        "send": { "callback": "track:check" },
+        "expect": [
+          { "method": "answerCallbackQuery" },
+          {
+            "method": "editMessageText",
+            "payload": {
+              "text": "No packages to check.\n\nTrack a package first."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "name": "/check command shows empty state",
+    "steps": [
+      {
+        "send": { "text": "/check" },
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "No packages to check.\n\nTap 📦 Track a package to add one."
+            }
+          }
+        ]
       }
     ]
   }
