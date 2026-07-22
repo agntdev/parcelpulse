@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Tracking number message",
+    "steps": [
+      {
+        "expect": [
+          {
+            "method": "sendMessage",
+            "payload": {
+              "text": "User sends tracking number (optionally with courier prefix) in chat"
+            }
+          }
+        ],
+        "send": {
+          "text": "/tracking_number"
+        }
+      }
+    ]
+  }
+]
