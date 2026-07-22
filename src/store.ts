@@ -132,6 +132,12 @@ function ensureInit() {
   }
 }
 
+export function resetStore(): void {
+  trackingStore = new InMemoryStore<TrackingRequest>();
+  userIndexStore = new InMemoryStore<string[]>();
+  statusStore = new InMemoryStore<StatusSnapshot>();
+}
+
 export async function saveTrackingRequest(req: TrackingRequest): Promise<void> {
   ensureInit();
   await trackingStore.set(req.tracking_number, req);
